@@ -291,41 +291,28 @@ This confirms that **difficulty is strongly tied to spatial arrangement and move
 ![RF Predicted vs Actual](images/05_predictive_modelling/random_forest_predictions.png)
 ![NN Predicted vs Actual](images/06_deep_learning/neural_network_predictions.png)
 
-### Results (in terms of V-grade)
-Both the RF and NN models performed similarly.
-* **~70% within ±1 V-grade (~36% within ±1 difficulty score)**
-* **~90% within ±2 V-grade (~65% within ±2 difficulty scores)**
+### Evaluation setup
 
-In earlier experiements, we were able to achieve ~83% within one V-grade and ~96% within 2. However, that setup used hold-difficulties from notebook 03 derived from climbing grades, creating leakage. This result is more realistic and more independent: the model relies purely on spatial and structural information, without access to hold-based information or beta.
+The train, validation, and test partitions are grouped by climb UUID, so all angle-specific rows for the same climb stay together. The predictive-modeling and deep-learning notebooks share the same 20% held-out test set: **5,208 climbs across 8,546 climb-angle rows**. The deep-learning notebook splits the remaining climbs into training and validation sets.
 
-This demonstrates that a substantial portion of climbing difficulty can be attributed to geometry and movement constraints. 
+The models use 48 geometry and movement features. The table reports test-set performance; “within ±1 difficulty” is measured in the numeric difficulty score, while V-grade metrics compare grouped V grades.
 
-### Interpretation
+| Model | MAE | RMSE | R² | Within ±1 difficulty | Exact V-grade | Within ±1 V-grade | Within ±2 V-grades |
+|-------|----:|-----:|---:|---------------------:|--------------:|------------------:|-------------------:|
+| Linear Regression | 2.218 | 2.754 | 0.527 | 26.6% | 23.2% | 60.6% | 83.3% |
+| Ridge Regression | 2.218 | 2.754 | 0.527 | 26.6% | 23.2% | 60.6% | 83.3% |
+| Lasso Regression | 2.226 | 2.762 | 0.524 | 26.8% | 22.8% | 60.5% | 83.2% |
+| Tuned Random Forest | 2.117 | 2.646 | 0.564 | 28.9% | 24.3% | 62.7% | 85.4% |
+| Gradient Boosting | 2.040 | 2.558 | 0.592 | 30.6% | 25.7% | 64.6% | 86.3% |
+| Neural Network | 2.027 | 2.544 | 0.597 | 30.4% | 25.3% | 64.6% | 86.7% |
 
-* Models capture meaningful trends
-* Exact prediction is difficult due to:
+Gradient Boosting and the neural network performed similarly. The neural network had the lowest MAE and RMSE, while Gradient Boosting was marginally better within ±1 difficulty score. Both were within ±1 V-grade on 64.6% of test rows. Exact difficulty prediction remains challenging, reflecting subjective grading, missing movement beta, and climber variability.
 
-  * subjective grading
-  * missing beta (movement sequences)
-  * climber variability
+Earlier experiments reported higher scores after using hold-difficulty features derived from climb grades. Those features could leak target information when calculated globally, so the current models exclude them. The current split also prevents angle variants of the same climb from appearing across train and test sets.
 
----
+### Results Summary
 
-# Results Summary
-
-| Metric             | Performance |
-| ------------------ | ----------- |
-| Within ±1 V-grade  | ~70%        |
-| Within ±2 V-grades | ~90%        |
-
-The model can still predict subgrades (e.g., V3 contains 6a and 6a+), but it is not as accurate.
-
-| Metric             | Performance |
-| ------------------ | ----------- |
-| Within ±1 difficulty-grade  | ~36%        |
-| Within ±2 difficulty-grades | ~65%        |
-
----
+On the UUID-grouped test set, the best models are within ±1 V-grade on about **65%** of climb-angle rows and within ±2 V-grades on about **87%**. Their exact grouped V-grade accuracy is about **25%**.
 
 # Limitations
 

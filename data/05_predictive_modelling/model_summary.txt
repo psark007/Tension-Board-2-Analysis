@@ -1,22 +1,25 @@
 
 ### Model Performance Summary
 
+Evaluation uses a climb UUID grouped split, so every angle for a climb stays in the same partition.
+
 | Model | MAE | RMSE | R² | Within ±1 | Within ±2 | Exact V | Within ±1 V |
 |-------|-----|------|----|-----------|-----------|---------|-------------|
-| Linear Regression | 2.191 | 2.742 | 0.537 | 28.1% | 53.1% | 23.9% | 61.3% |
-| Ridge Regression | 2.191 | 2.742 | 0.537 | 28.1% | 53.1% | 23.9% | 61.3% |
-| Lasso Regression | 2.192 | 2.741 | 0.538 | 27.9% | 53.1% | 23.8% | 61.3% |
-| Random Forest (Tuned) | 1.788 | 2.293 | 0.676 | 36.1% | 64.3% | 30.2% | 70.8% |
+| Linear Regression | 2.218 | 2.754 | 0.527 | 26.6% | 52.7% | 23.2% | 60.6% |
+| Ridge Regression | 2.218 | 2.754 | 0.527 | 26.6% | 52.7% | 23.2% | 60.6% |
+| Lasso Regression | 2.226 | 2.762 | 0.524 | 26.8% | 52.3% | 22.8% | 60.5% |
+| Random Forest (Tuned) | 2.117 | 2.646 | 0.564 | 28.9% | 54.9% | 24.3% | 62.7% |
+| Gradient Boosting | 2.040 | 2.558 | 0.592 | 30.6% | 57.0% | 25.7% | 64.6% |
 
 ### Key Findings
 
-1. **Tree-based models remain strongest on this structured feature set.**
-   - Random Forest (Tuned) achieves the best overall balance of MAE, RMSE, and grouped V-grade performance.
-   - Linear models remain useful baselines but leave clear nonlinear signal unexplained.
+1. **Gradient Boosting leads the classical-model comparison on this split.**
+   - It has the lowest MAE and strongest R² among the models in this notebook.
+   - The tuned Random Forest improves on linear baselines, while Gradient Boosting performs better on this held-out set.
 
 2. **Fine-grained difficulty prediction is meaningfully harder than grouped grade prediction.**
-   - On the held-out test set, the best model is within ±1 fine-grained difficulty score 36.1% of the time.
-   - The same model is within ±1 grouped V-grade 70.8% of the time.
+   - Gradient Boosting is within ±1 numeric difficulty score 30.6% of the time.
+   - It is within ±1 grouped V-grade 64.6% of the time.
 
 3. **This gap is expected and informative.**
    - Small numeric errors often stay inside the same or adjacent V-grade buckets.

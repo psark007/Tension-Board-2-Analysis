@@ -1,0 +1,30 @@
+# Python bytecode and local virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Jupyter-generated files
+.ipynb_checkpoints/
+/notebooks/executed_notebooks/
+/notebooks/html/
+/notebooks/*.zip
+
+# Downloaded board database and derived input tables
+/data/*.db
+/data/placements.csv
+/data/03_hold_difficulty/*.csv
+/data/04_climb_features/climb_features.csv
+/images/product_sizes_layouts_sets/
+
+# Locally trained models and evaluation artifacts
+/models/*.pkl
+/models/*.joblib
+/models/*.pth
+/models/random_forest_test_eval.csv
+/data/06_deep_learning/*.npy
+/data/06_deep_learning/nn_test_features.csv
+
+# OS metadata
+.DS_Store
+Thumbs.db
